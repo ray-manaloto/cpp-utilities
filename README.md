@@ -108,3 +108,7 @@ this repository; `reference` limits which ref vcpkg follows.
 3. `mise run registry:check`, `registry:test` and `registry:consume` pass.
 4. Tag the commit `vcpkg-registry@<x.y.z>` and publish a release. Consumers move
    `baseline` to a commit on that tag.
+
+## New scripts
+
+Pushes are checked for new one-off scripts and copied code (hk step `script-reuse`). Use an existing tool or shared code instead; with a good reason, add `Reuse-Justification: <reason>` to the last paragraph of a commit message. Nobody has to approve it. To check before a push: `hk run pre-push --step script-reuse </dev/null`.
