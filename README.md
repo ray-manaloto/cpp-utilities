@@ -59,8 +59,10 @@ worked example.
 
 ### Develop
 
-[mise](https://mise.jdx.dev) pins the tools. The compilers come from `PATH`;
-the check module refuses one whose version doesn't match the profile.
+The user-level [mise](https://mise.jdx.dev) configuration supplies Pkl, CMake,
+Ninja, check-jsonschema and vcpkg. It sets `VCPKG_ROOT` for the standalone
+vcpkg bundle. The project defines tasks only. The compilers come from `PATH`.
+The check module refuses a compiler whose version differs from the profile.
 
 | Task | What it does |
 | --- | --- |

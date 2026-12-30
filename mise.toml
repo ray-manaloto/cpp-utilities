@@ -1,31 +1,9 @@
-# Tools for the catalogue's own tests and the generic fixture.
-# Compilers are not pinned here: on macOS the fixture uses the machine's
-# clang 23.1.5, clang-p2996 and gcc-16 16.2.0 from PATH, and the profile check module
-# refuses a configure whose compiler version does not match the profile.
-[tools]
-pkl = "0.33.0"
-cmake = "4.4.5"
-ninja = "1.13.2"
-"pipx:check-jsonschema" = "0.38.2"
+#:schema https://mise.jdx.dev/schema/mise.json
 
-# vcpkg checks the registry (ports/ and versions/) and builds its ports in the consumer test. It is the
-# same tool, with the standalone bundle laid over the release binary, that a project consuming the registry pins.
-[tools."github:microsoft/vcpkg-tool"]
-version = "2026-10-29"
-additional_asset_patterns = ["vcpkg-standalone-bundle.tar.gz"]
-rename_exe = "vcpkg"
+# The developer environment supplies the tools and VCPKG_ROOT.
 
-[tools."github:microsoft/vcpkg-tool".platforms.macos-arm64]
-asset_pattern = "vcpkg-macos"
-
-[tools."github:microsoft/vcpkg-tool".platforms.linux-x64]
-asset_pattern = "vcpkg-glibc"
-
-[tools."github:microsoft/vcpkg-tool".platforms.linux-arm64]
-asset_pattern = "vcpkg-glibc-arm64"
-
+# A setting of this project, so it also holds where the user-level config does not set it.
 [env]
-VCPKG_ROOT = { value = "{{ tools['github:microsoft/vcpkg-tool'].path }}", tools = true }
 VCPKG_DISABLE_METRICS = "1"
 
 [tasks.test]
@@ -72,4 +50,14 @@ run = "tools/registry-consume.sh"
 
 [tasks.check]
 description = "Run every check"
-depends = ["test", "fixture:fresh", "fixture:schema", "fixture:build", "test:overrides", "fixture:refusals", "registry:check", "registry:test", "registry:consume"]
+depends = [
+  "test",
+  "fixture:fresh",
+  "fixture:schema",
+  "fixture:build",
+  "test:overrides",
+  "fixture:refusals",
+  "registry:check",
+  "registry:test",
+  "registry:consume",
+]
