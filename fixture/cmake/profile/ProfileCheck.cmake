@@ -24,10 +24,15 @@ function(_profile_check_build)
     set(id "${CMAKE_${lang}_COMPILER_ID}")
     string(REGEX MATCH "^[0-9]+\\.[0-9]+\\.[0-9]+" version "${CMAKE_${lang}_COMPILER_VERSION}")
     execute_process(COMMAND "${CMAKE_${lang}_COMPILER}" --version
-      OUTPUT_VARIABLE banner ERROR_QUIET RESULT_VARIABLE ignored)
+      OUTPUT_VARIABLE banner ERROR_QUIET RESULT_VARIABLE result)
+    if(NOT result STREQUAL "0")
+      list(APPEND refusals "the ${lang} compiler ${CMAKE_${lang}_COMPILER} failed to report its version")
+      continue()
+    endif()
     set(commit "")
-    if(banner MATCHES "clang-p2996\\.git ([0-9a-f]+)")
-      string(SUBSTRING "${CMAKE_MATCH_1}" 0 8 commit)
+    # LLVM prints the checkout URL, which may end in .git.
+    if(banner MATCHES "[(/:]clang-p2996([.]git)? ([0-9a-f]+)[)]")
+      string(SUBSTRING "${CMAKE_MATCH_2}" 0 8 commit)
     endif()
     if(NOT id STREQUAL "${${expected}_ID}" OR NOT version STREQUAL "${${expected}_VERSION}"
         OR NOT commit STREQUAL "${${expected}_COMMIT}")

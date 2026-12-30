@@ -73,7 +73,7 @@ local p2996Banner562409c7 =
 
 /// The upstream version and the eight-digit commit a clang-p2996 banner reports.
 local function bannerIdentity(banner: String): Pair<String, String> =
-  let (m = Regex(#"clang version (\d+\.\d+\.\d+)\S* \(\S*clang-p2996\.git ([0-9a-f]{8})[0-9a-f]*\)"#).matchEntire(banner)!!)
+  let (m = Regex(#"clang version (\d+\.\d+\.\d+)\S* \((?:\S*[/:])?clang-p2996(?:\.git)? ([0-9a-f]{8})[0-9a-f]*\)"#).matchEntire(banner)!!)
     Pair(m.groups[1]!!.value, m.groups[2]!!.value)
 
 /// Each newer compiler value and the value it succeeds.
@@ -115,6 +115,7 @@ facts {
   }
   ["clangp2996_562409c7 spells the version and commit its clang++ --version reports"] {
     bannerIdentity(p2996Banner562409c7) == Pair("21.0.0", "562409c7")
+    bannerIdentity(p2996Banner562409c7.replaceAll(".git ", " ")) == Pair("21.0.0", "562409c7")
     compilers.compilers["clangp2996_562409c7"].id == "Clang"
     Pair(compilers.compilers["clangp2996_562409c7"].version, compilers.compilers["clangp2996_562409c7"].commit)
       == bannerIdentity(p2996Banner562409c7)
