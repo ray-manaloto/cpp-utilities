@@ -2,6 +2,10 @@
 
 # The developer environment supplies the tools and VCPKG_ROOT.
 
+# A setting of this project, so it also holds where the user-level config does not set it.
+[env]
+VCPKG_DISABLE_METRICS = "1"
+
 [tasks.test]
 description = "Run the catalogue's pkl tests"
 dir = "catalogue"
