@@ -3,7 +3,8 @@
 #include <string>
 #include <vector>
 
-extern "C" unsigned fixture_checksum(const unsigned char *data, std::size_t size);
+extern "C" unsigned fixture_checksum(const unsigned char* data,
+                                     std::size_t size);
 #ifdef FIXTURE_REFLECTION
 int fixture_reflected_members();
 #endif
